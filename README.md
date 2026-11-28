@@ -99,7 +99,7 @@ User Query
 
 ## Portfolio and ownership
 
-This is a team project. Erik built the initial scaffold, the evaluation framework and the first retrieval pipeline. Emmanuel built the frontend, API integration, CI/CD and security hardening, and measured and improved retrieval: the reproducible benchmark (`make retrieval-bench`), contextual chunk headers and fiscal-year-aware reranking, which took top-5 recall from 70.0% to 94.0% (top-8: 96.0%) on 150 FinanceBench questions (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). He also built the end-to-end answer-accuracy evaluation (80.0% on all 150 questions, hand-reviewed) and the counterfactual grounding benchmark with its replay page ([docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md)).
+Erik Ellis wrote the initial scaffold over March 30 to April 1, 2026: the module layout, a first retrieval pipeline and an evaluation framework. Emmanuel Onwuka has done all development since October 2026: making the stack run end to end, the frontend, API integration, CI/CD and security hardening; the retrieval benchmark (`make retrieval-bench`), contextual chunk headers and fiscal-year-aware reranking, which took top-5 recall from 70.0% to 94.0% (top-8: 96.0%) on 150 FinanceBench questions ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)); the end-to-end answer-accuracy evaluation (80.0% on all 150 questions, hand-reviewed); and the counterfactual grounding benchmark with its replay page ([docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md)).
 
 ## Inspect the evidence
 
@@ -291,10 +291,10 @@ make ab-test    # run A/B pipeline comparison
 
 ---
 
-## Team
+## Authors
 
-- **Erik** — DS/ML: initial scaffold, first retrieval pipeline, evaluation framework, A/B testing
-- **Emmanuel** — SWE: Next.js frontend, API integration, CI/CD, security hardening, retrieval benchmark and recall improvements (70% to 94% top-5), deployment
+- **Emmanuel Onwuka**: all development since October 2026. Frontend, API integration, CI/CD, security hardening, retrieval benchmark and recall improvements (70% to 94% top-5), answer-accuracy evaluation, counterfactual grounding benchmark, deployment.
+- **Erik Ellis**: initial scaffold, first retrieval pipeline and evaluation framework (March 30 to April 1, 2026).
 
 ---
 
