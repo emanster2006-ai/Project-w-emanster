@@ -20,13 +20,17 @@ export default function ReplayPage() {
         <Link href="/" className="font-semibold tracking-tight" style={{ color: "var(--text)" }}>
           SecureRAG
         </Link>
-        <a
-          href="https://github.com/emanster2006-ai/Project-w-emanster/blob/main/docs/COUNTERFACTUAL.md"
-          className="text-xs hover:underline"
-          style={{ color: "var(--text-muted)" }}
-        >
-          Method and results
-        </a>
+        <nav className="flex items-center gap-4 text-xs" style={{ color: "var(--text-muted)" }}>
+          <a
+            href="https://github.com/emanster2006-ai/Project-w-emanster/blob/main/docs/COUNTERFACTUAL.md"
+            className="hover:underline"
+          >
+            Method and results
+          </a>
+          <a href="https://github.com/emanster2006-ai/Project-w-emanster" className="hover:underline">
+            GitHub
+          </a>
+        </nav>
       </header>
       <main className="flex-1 px-4 py-10">
         <div className="max-w-3xl mx-auto flex flex-col gap-6">

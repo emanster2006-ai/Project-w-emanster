@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
     // turned that first question into a 500.
     proxyTimeout: 120_000,
   },
+  // REPLAY_ONLY=1 serves the site as a static demo with no API behind it: the home page
+  // (which needs the API) sends visitors to /replay, which reads recorded results.
+  async redirects() {
+    return process.env.REPLAY_ONLY === "1"
+      ? [{ source: "/", destination: "/replay", permanent: false }]
+      : [];
+  },
   async rewrites() {
     return [
       {
