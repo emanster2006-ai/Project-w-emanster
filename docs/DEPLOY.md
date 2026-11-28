@@ -80,6 +80,18 @@ fly deploy
 2. Set `API_URL` to the API URL from step 3. It is read at **build** time, so redeploy after changing it.
 3. Deploy and open the site; the header badge shows "API available" when the proxy reaches the API.
 
+**Replay-only demo (no API needed).** The [live demo](https://securerag-replay.vercel.app) is
+the frontend alone with `REPLAY_ONLY=1` set in the Vercel project. The home page then
+redirects to `/replay`, which reads recorded benchmark results from
+`frontend/lib/replay-cases.json`, so it costs nothing to host and never calls a model:
+
+```sh
+cd frontend
+vercel link --project securerag-replay
+vercel env add REPLAY_ONLY production   # value: 1
+vercel deploy --prod
+```
+
 ## 5. Verify
 
 ```sh

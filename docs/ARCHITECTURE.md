@@ -1,6 +1,6 @@
 # SecureRAG architecture
 
-SecureRAG is an experimental financial QA system. See [engineering decisions](ENGINEERING_DECISIONS.md) for tradeoffs and [benchmark protocol](BENCHMARKS.md) for evidence limits. Team ownership is recorded in the README.
+SecureRAG is an experimental financial QA system. See [engineering decisions](ENGINEERING_DECISIONS.md) for tradeoffs and [benchmark protocol](BENCHMARKS.md) for evidence limits. Authorship is recorded in the README.
 
 ```mermaid
 flowchart TD

@@ -3,6 +3,8 @@
 **Evaluation-first RAG platform with OWASP LLM security guardrails.**  
 An experimental system for financial questions over SEC filing evidence. On all 150 FinanceBench questions it answers **80.0%** correctly (hand-reviewed), and a counterfactual benchmark tests whether its answers follow the filing.
 
+**Live demo: [securerag-replay.vercel.app](https://securerag-replay.vercel.app)**. Step through recorded benchmark cases in the browser (no sign-up, no model calls).
+
 [![CI](https://github.com/emanster2006-ai/Project-w-emanster/actions/workflows/ci.yml/badge.svg)](https://github.com/emanster2006-ai/Project-w-emanster/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -41,7 +43,7 @@ The home page offers three example questions. Each one answered correctly in tes
 
 **Answer accuracy is measured.** All 150 FinanceBench questions through the API with the UI's settings (`gpt-oss-120b` on Cerebras, cache off), graded by a judge from a different model family against the reference answers, with every incorrect or refused label checked by hand: **120/150 correct (80.0%, 95% CI 72.9-85.6%)**, 118/143 when the evidence passage was retrieved. Setup, hand review and artifacts are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-**Does the answer follow the filing?** A counterfactual benchmark asks each question against four versions of its frozen retrieved evidence: the original, the asked-for figure changed, another year's figure changed, and the evidence removed. A case passes only if all four answers are right. On 27 cases the model followed every edit and never took the wrong year (81/81), but when the figure was removed it often answered anyway, with a partial sum, a different row, or the removed figure rebuilt from the rows above it. One prompt rule raised held-out passes from **10/15 to 12/15** (2 fixed, none broken) without fully stopping it, but on ordinary questions it refused answerable calculations and judgment questions (113 vs 120 of 150 correct, paired), so it is not the default prompt. A row-aware grounding check added afterwards flags 9 of the 11 failing answers and none of the 162 correct ones (developed on the same answers, so not a held-out estimate); as a refusal gate it would block 65 of 120 correct answers to ordinary questions, so it only logs a warning. Method and results: [docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md). Step through recorded cases at `/replay` in the frontend (no model calls):
+**Does the answer follow the filing?** A counterfactual benchmark asks each question against four versions of its frozen retrieved evidence: the original, the asked-for figure changed, another year's figure changed, and the evidence removed. A case passes only if all four answers are right. On 27 cases the model followed every edit and never took the wrong year (81/81), but when the figure was removed it often answered anyway, with a partial sum, a different row, or the removed figure rebuilt from the rows above it. One prompt rule raised held-out passes from **10/15 to 12/15** (2 fixed, none broken) without fully stopping it, but on ordinary questions it refused answerable calculations and judgment questions (113 vs 120 of 150 correct, paired), so it is not the default prompt. A row-aware grounding check added afterwards flags 9 of the 11 failing answers and none of the 162 correct ones (developed on the same answers, so not a held-out estimate); as a refusal gate it would block 65 of 120 correct answers to ordinary questions, so it only logs a warning. Method and results: [docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md). Step through recorded cases at the [live demo](https://securerag-replay.vercel.app) or `/replay` in a local frontend (no model calls):
 
 ![Replay of a held-out case: with the evidence removed, the baseline rebuilds the removed figure; with the rule it refuses](docs/images/replay-evidence-removed.png)
 
@@ -99,7 +101,7 @@ User Query
 
 ## Portfolio and ownership
 
-This is a team project. Erik built the initial scaffold, the evaluation framework and the first retrieval pipeline. Emmanuel built the frontend, API integration, CI/CD and security hardening, and measured and improved retrieval: the reproducible benchmark (`make retrieval-bench`), contextual chunk headers and fiscal-year-aware reranking, which took top-5 recall from 70.0% to 94.0% (top-8: 96.0%) on 150 FinanceBench questions (see [docs/BENCHMARKS.md](docs/BENCHMARKS.md)). He also built the end-to-end answer-accuracy evaluation (80.0% on all 150 questions, hand-reviewed) and the counterfactual grounding benchmark with its replay page ([docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md)).
+Erik Ellis wrote the initial scaffold over March 30 to April 1, 2026: the module layout, a first retrieval pipeline and an evaluation framework. Emmanuel Onwuka has done all development since October 2026: making the stack run end to end, the frontend, API integration, CI/CD and security hardening; the retrieval benchmark (`make retrieval-bench`), contextual chunk headers and fiscal-year-aware reranking, which took top-5 recall from 70.0% to 94.0% (top-8: 96.0%) on 150 FinanceBench questions ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)); the end-to-end answer-accuracy evaluation (80.0% on all 150 questions, hand-reviewed); and the counterfactual grounding benchmark with its replay page ([docs/COUNTERFACTUAL.md](docs/COUNTERFACTUAL.md)).
 
 ## Inspect the evidence
 
@@ -291,10 +293,10 @@ make ab-test    # run A/B pipeline comparison
 
 ---
 
-## Team
+## Authors
 
-- **Erik** — DS/ML: initial scaffold, first retrieval pipeline, evaluation framework, A/B testing
-- **Emmanuel** — SWE: Next.js frontend, API integration, CI/CD, security hardening, retrieval benchmark and recall improvements (70% to 94% top-5), deployment
+- **Emmanuel Onwuka**: all development since October 2026. Frontend, API integration, CI/CD, security hardening, retrieval benchmark and recall improvements (70% to 94% top-5), answer-accuracy evaluation, counterfactual grounding benchmark, deployment.
+- **Erik Ellis**: initial scaffold, first retrieval pipeline and evaluation framework (March 30 to April 1, 2026).
 
 ---
 

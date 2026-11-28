@@ -1,6 +1,6 @@
 # SecureRAG: decisions and evidence limits
 
-This is a team project. Emmanuel's focus is frontend, API integration, deployment, and CI/CD; Erik's focus is retrieval, evaluation, and ML. These notes describe repository behavior, not sole authorship of every component.
+Erik Ellis wrote the initial scaffold (March 30 to April 1, 2026); Emmanuel Onwuka has done all development since October 2026. These notes describe the current repository's behavior.
 
 ## Treat retrieval improvements as hypotheses
 
